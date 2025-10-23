@@ -1,0 +1,43 @@
+def bananabid(my_player_number, my_bananas, monkey_position, opponent_bananas, past_bid_list, turn_number):
+    last_turn = past_bid_list[-1]
+    second_last_turn = past_bid_list[-2]
+    opponent_bid = last_turn[2 - my_player_number]
+    second_last_opponent_bid = second_last_turn[2 - my_player_number]
+
+    giga_brain_bid = 2*opponent_bid - second_last_opponent_bid + 1
+    tiny_brain_bid = second_last_opponent_bid + 1
+
+    if my_player_number == 1:
+        if monkey_position in (-2, -1, 0, 1):
+            if my_bananas >= 2:
+                return 2
+            else:
+                return my_bananas
+        if monkey_position == 2:
+            if opponent_bid > second_last_opponent_bid:
+                if my_bananas >= giga_brain_bid:
+                    return giga_brain_bid
+                else:
+                    return my_bananas
+            else:
+                if my_bananas >= tiny_brain_bid:
+                    return tiny_brain_bid
+                else:
+                    return my_bananas
+    if my_player_number == 2:
+        if monkey_position in (-2, -1, 0, 1):
+            if my_bananas >= 2:
+                return 2
+            else:
+                return my_bananas
+        if monkey_position == -2:
+            if opponent_bid > second_last_opponent_bid:
+                if my_bananas >= giga_brain_bid:
+                    return giga_brain_bid
+                else:
+                    return my_bananas
+            else:
+                if my_bananas >= tiny_brain_bid:
+                    return tiny_brain_bid
+                else:
+                    return my_bananas
